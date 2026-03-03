@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea Dragon SVG Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom, #003f5c, #001f3f 70%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* SVG DRAGON */
+.dragon-svg{
+    position:absolute;
+    width:900px;
+    opacity:0.5;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+    100%{transform:translateY(0)}
+}
+
+/* Eye Glow */
+.eye{
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{fill:#00eaff; filter: drop-shadow(0 0 5px #00eaff);}
+    to{fill:#00ffff; filter: drop-shadow(0 0 20px #00ffff);}
+}
+
+/* Fire animation */
+.fire{
+    animation: fireMove 0.6s infinite alternate;
+}
+
+@keyframes fireMove{
+    from{transform:scaleX(1);}
+    to{transform:scaleX(1.2);}
+}
+
+/* Login Box */
+.login-container{
+    position:relative;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:15px;
+    width:320px;
+    box-shadow:0 0 25px rgba(0,255,255,0.5);
+    z-index:10;
+}
+
+.login-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG DRAGON -->
+<svg class="dragon-svg" viewBox="0 0 800 400">
+
+    <!-- Body -->
+    <path d="M50 200 Q200 50 400 200 T750 200"
+          stroke="#00eaff"
+          stroke-width="15"
+          fill="none">
+        <animate attributeName="d"
+            dur="5s"
+            repeatCount="indefinite"
+            values="
+            M50 200 Q200 50 400 200 T750 200;
+            M50 220 Q200 80 400 180 T750 220;
+            M50 200 Q200 50 400 200 T750 200
+            "/>
+    </path>
+
+    <!-- Head -->
+    <circle cx="750" cy="200" r="40" fill="#00bfff"/>
+    
+    <!-- Eye -->
+    <circle class="eye" cx="765" cy="190" r="5"/>
+
+    <!-- Fire -->
+    <polygon class="fire"
+        points="790,200 830,180 830,220"
+        fill="#00ffff"/>
+</svg>
+
+<!-- LOGIN -->
+<div class="login-container">
+    <h2>SEA DRAGON LOGIN</h2>
+    <div class="input-group">
+        <input type="email" placeholder="Email">
+    </div>
+    <div class="input-group">
+        <input type="password" placeholder="Password">
+    </div>
+    <button>Login</button>
+</div>
+
+</body>
+</html>
